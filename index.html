@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lotería de la Posada: juega y aprende</title>
-<meta name="claude:search" content="Juego educativo de lotería mexicana con tema de posada. La persona lee una pista de ciencia o cultura, elige la carta, escucha un dato y marca su tabla. Tiene modo para jugar solo, competencia con clave y marcador del grupo. Fondo rosa navideño con piñata.">
+<title>Lotería de la Posada: con moderadora</title>
+
 <style>
 *{box-sizing:border-box}
 html{background:#c2185b}
@@ -29,6 +29,7 @@ input{font:700 22px "Trebuchet MS",system-ui,sans-serif;padding:12px;border-radi
 #ban b{font-size:clamp(34px,6vw,50px)}
 #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
 .cell{position:relative;aspect-ratio:1;background:#fff;color:#5a2a40;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:clamp(9px,1.9vw,14px);box-shadow:0 3px 0 #0004;cursor:pointer}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em}
 .cell span{font-size:clamp(24px,6vw,48px);line-height:1.1}
 .cell.on::after{content:"";position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7bc950,#1b7a3e);box-shadow:0 3px 6px #0007}
 #lot{width:min(96vw,640px)}
@@ -78,6 +79,7 @@ body:has(#cover){overflow:hidden;height:100svh}
 #paf.show{animation:paf .9s ease-out forwards}
 @keyframes paf{0%{transform:translate(-50%,-50%) scale(0) rotate(-12deg)}30%{transform:translate(-50%,-50%) scale(1.2) rotate(-6deg)}100%{transform:translate(-50%,-70%) scale(1) rotate(-6deg);opacity:0}}
 #ttl{position:absolute;bottom:calc(2.5*var(--u));left:50%;transform:translateX(-50%);width:calc(90*var(--u));text-align:center}
+@media(max-aspect-ratio:1/1){#cover{--u:min(1.7vw,calc((100vh - var(--lh))*.017778))}#ttl{width:94vw;bottom:calc(-7*var(--u))}#pin{width:calc(42*var(--u));top:calc(5*var(--u))}#rope{height:calc(5.4*var(--u))}#palo{top:calc(30*var(--u))}#boom,#paf{top:calc(22*var(--u))}}
 #ttl .ttl{font-size:max(calc(5.2*var(--u)),26px)}
 #hint{display:inline-block;margin-top:calc(.8*var(--u));background:#ffd23f;color:#6b1e3c;font-weight:900;font-size:max(calc(2.1*var(--u)),15px);padding:calc(.9*var(--u)) calc(2.2*var(--u));border-radius:calc(99*var(--u));box-shadow:0 4px 0 #b8860b;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
@@ -147,9 +149,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #4cc9f0;outline-offse
 #ban{min-height:284px}
 @media(min-width:900px){#ban{min-height:330px}}
 .pie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-#boir{min-height:44px;background:#0d6e63;color:#fff}
-#gmsg{font-size:14px;color:#a3131f}
-#gmsg:empty{display:none}
+
 .bigp{font-size:clamp(64px,14vw,120px);font-weight:900;line-height:1;text-align:center;color:#7b1040}
 .stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 14px}
 .stats span{background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:18px}
@@ -161,6 +161,59 @@ button:focus-visible,input:focus-visible{outline:4px solid #4cc9f0;outline-offse
 #rlist li span{flex:1}
 #rlist button{border:0;border-radius:10px;min-height:44px;padding:6px 12px;font-weight:800;background:#f3d9e3;color:#7b1040;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+/* ===== juego con moderadora ===== */
+#home .row .chipb{min-height:44px}
+.two{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(96vw,640px)}
+.bar{display:flex;justify-content:space-between;gap:10px;width:100%;font-weight:800;font-size:clamp(14px,2.4vw,20px);align-items:center}
+.bar span:not(:empty){background:rgba(60,8,40,.82);color:#fff;border-radius:10px;padding:3px 12px}
+.card{width:100%;min-height:236px;background:#fff3c4;color:#6b1e3c;border:3px solid #ffd23f;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:800;font-size:clamp(16px,2.4vw,22px);line-height:1.3}
+.card .em{font-size:clamp(40px,7vw,64px);line-height:1.1}
+.card .nm{font-size:clamp(22px,3.2vw,32px);font-weight:900;line-height:1.1}
+.card .ft{font-size:clamp(16px,2.1vw,20px);font-weight:600;line-height:1.35}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.note{background:#5e0c30;color:#ffd23f;border-radius:10px;padding:4px 12px;font-weight:800;text-align:center;min-height:30px}
+.note:empty{visibility:hidden}
+.wide{width:100%}
+@media(min-width:501px) and (max-width:899px){#jtab{width:min(96vw,640px,calc(100svh - var(--lh) - 420px));min-width:300px}}
+@media(min-width:900px){
+  #jug:not(.hide){flex-direction:row;justify-content:center;align-items:flex-start;gap:24px;padding:16px}
+  #jlado{width:min(42vw,520px)}#jlado .card{min-height:330px}
+  #jtab{width:min(50vw,640px,calc(100svh - var(--lh) - 130px))}
+}
+#mod .col{width:min(96vw,1100px);gap:12px}
+#mod .card{min-height:clamp(240px,42svh,420px)}
+#mod .card .q{font-size:clamp(26px,4.2vw,50px);line-height:1.2}
+#mod .card .em{font-size:clamp(70px,11vw,130px)}
+#mod .card .nm{font-size:clamp(32px,5vw,60px)}
+#mod .card .ft{font-size:clamp(20px,2.7vw,32px)}
+#mod .row{justify-content:center;margin:0;align-items:center}
+@media(max-width:560px){#mod .bar{flex-wrap:wrap;justify-content:center}}
+.mus{display:flex;align-items:center;gap:6px;background:rgba(60,8,40,.82);border-radius:10px;padding:3px 8px;font-size:14px}
+.mus button{border:0;border-radius:8px;padding:4px 10px;font:800 14px "Trebuchet MS",system-ui,sans-serif;background:#fff;color:#6b1e3c;cursor:pointer;white-space:nowrap}
+#mmus[aria-pressed="true"]{background:#ffd23f}
+.mus input{width:clamp(60px,9vw,110px);height:22px;accent-color:#ffd23f;cursor:pointer}
+.mus b{color:#fff;min-width:2.4em;font-size:13px}
+.cod{background:#fff;color:#6b1e3c;border-radius:14px;padding:8px 18px;font-weight:800;font-size:18px;display:flex;align-items:center;gap:12px}
+.cod b{font-size:40px;letter-spacing:5px;line-height:1}
+.outs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.outs .chip{font-size:15px}
+.ov{position:fixed;inset:var(--lh) 0 0;z-index:45;background:#3d0620e6;overflow:auto}
+.ov .sheet{text-align:center}
+.sheet .err{color:#a3131f}
+.sheet input{font-size:24px;max-width:100%}
+.sheet form.f2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;margin:10px 0}
+.sheet h3{margin:18px 0 6px;font-size:20px;color:#7b1040}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:flex;align-items:center;gap:10px;background:#fff;color:#4a1530;border-radius:10px;padding:6px 12px;margin:6px 0;font-size:18px;font-weight:800;text-align:left}
+.lst li:first-child{background:#fff;color:#4a1530}.lst li span{flex:1}
+.lst button{border:0;border-radius:10px;min-height:44px;padding:6px 12px;font-weight:800;background:#f3d9e3;color:#7b1040;cursor:pointer}
+.tie{background:#fff;border:3px solid #ffd23f;border-radius:14px;padding:12px;margin:12px 0;font-size:18px;font-weight:700}
+#conf{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+.pod{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.pod div{display:flex;align-items:center;gap:16px;background:#fff;border-radius:16px;padding:12px 20px;font-weight:900;font-size:clamp(24px,4vw,42px)}
+.pod div:first-child{background:#ffd23f;font-size:clamp(32px,5.5vw,60px)}
 </style>
 </head>
 <body>
@@ -177,14 +230,14 @@ button:focus-visible,input:focus-visible{outline:4px solid #4cc9f0;outline-offse
   <h1 class="ttl">Lotería de la Posada</h1>
   <p class="sub">Marca tu tabla, grita ¡Lotería! y compite en vivo con los demás jugadores.</p>
   <ol class="how">
-    <li>Lee la pista, elige la carta y confirma. Cada acierto vale 1 punto.</li>
-    <li>Descubre el dato de la carta y márcala si está en tu tabla.</li>
-    <li>Completa una línea de 4 y toca ¡LOTERÍA! para ganar 3 puntos más.</li>
+    <li>La moderadora muestra una pista. Adivinen qué carta es.</li>
+    <li>Sale la carta con su dato. Si está en tu tablero, tócala para poner una ficha.</li>
+    <li>Cuando completes una línea de 4, grita y toca ¡LOTERÍA!</li>
   </ol>
-  <div class="row"><button class="btn g" id="bj">Jugar</button>
-  <button class="btn o" id="bcomp">Competencia</button>
-  <button class="btn" id="best">Conocer las cartas</button>
-  <button class="btn" id="brank">Marcador del grupo</button></div>
+  <div class="row"><button class="btn g" id="bjug">Soy jugador</button>
+  <button class="btn o" id="bmod">Soy moderadora</button></div>
+  <div class="row"><button class="chipb" id="bj">Practicar solo</button>
+  <button class="chipb" id="best">Conocer las cartas</button></div>
   <button class="btn o" id="bh">Soy el anfitrión</button>
 </div>
 
@@ -201,24 +254,55 @@ button:focus-visible,input:focus-visible{outline:4px solid #4cc9f0;outline-offse
 </div>
 
 <div id="study" class="scr hide">
-  <div class="sheet"><h2>Conoce las 24 cartas</h2><p>Lee los datos antes de jugar: te ayudarán con las pistas.</p>
+  <div class="sheet"><h2>Conoce las 24 cartas</h2><p>Lee los datos: te ayudarán a adivinar las pistas.</p>
     <div class="row"><button class="btn g" id="bback">Volver al inicio</button></div>
     <div class="facts" id="sfacts"></div></div>
 </div>
 
-<div id="rank" class="scr hide">
-  <div class="sheet"><h2>Marcador del grupo</h2>
-    <p>Anota el resultado que muestra cada tablet. Si juegan varias rondas, repite el nombre y se suma.</p>
-    <form id="rform">
-      <label>Nombre<input id="rn" maxlength="14" required autocomplete="off"></label>
-      <label>Puntos<input id="rp" type="number" inputmode="numeric" min="0" max="18" required></label>
-      <label>Tiempo (segundos)<input id="rt" type="number" inputmode="decimal" min="0" max="300" step="0.1" required></label>
-      <button class="btn g">Agregar</button>
-    </form>
-    <ol id="rlist" style="margin:16px 0"></ol>
-    <div class="row"><button class="btn o" id="rback">Volver al inicio</button><button class="btn" id="rclear">Borrar todo</button></div>
+<div id="jin" class="scr c hide">
+  <h1 class="ttl" style="font-size:clamp(30px,6vw,52px)">Soy jugador</h1>
+  <p class="sub">Escribe la clave que está en la pantalla de la moderadora y tu nombre.</p>
+  <form id="jf" style="display:contents">
+    <input id="jc" inputmode="numeric" maxlength="4" placeholder="Clave: 4 números" aria-label="Clave de la partida, 4 números" autocomplete="off">
+    <input id="jn" maxlength="14" placeholder="Escribe tu nombre" aria-label="Tu nombre" autocomplete="off">
+    <button class="btn g">Entrar a jugar</button>
+  </form>
+  <div class="err" id="je" role="status"></div>
+  <button class="chipb" data-home>Volver al inicio</button>
+</div>
+
+<div id="jug" class="scr two hide">
+  <div class="col" id="jlado">
+    <div class="bar"><span id="jnom"></span><span id="jcla"></span><span id="jfic"></span></div>
+    <div class="card" id="jcard" aria-live="polite"></div>
+    <div class="note" id="jmsg" role="status"></div>
+  </div>
+  <div class="col" id="jtab">
+    <div class="gr" id="jgrid"></div>
+    <button class="btn r wide" id="jlot">¡LOTERÍA!</button>
+    <button class="chipb" id="jfin">El juego terminó: contar mis fichas</button>
   </div>
 </div>
+<div id="jov" class="ov hide"><div class="sheet" id="jovs"></div></div>
+
+<div id="min" class="scr c hide">
+  <h1 class="ttl" style="font-size:clamp(30px,6vw,52px)">Soy moderadora</h1>
+  <form id="mf" style="display:contents">
+    <input id="mp" type="password" placeholder="Contraseña" aria-label="Contraseña de la moderadora" autocomplete="off">
+    <button class="btn g">Entrar</button>
+  </form>
+  <div class="err" id="me" role="status"></div>
+  <button class="chipb" data-home>Volver al inicio</button>
+</div>
+
+<div id="mod" class="scr two hide"><div class="col">
+  <div class="bar"><span id="mcla"></span><span id="mnum"></span><div class="mus"><button id="mmus" aria-pressed="false"></button><input type="range" id="mvol" min="0" max="100" step="5" aria-label="Volumen de la música"><b id="mvn"></b></div></div>
+  <div class="card" id="mcard" aria-live="polite"></div>
+  <div class="row"><button class="btn g" id="mnext"></button><span class="cod hide" id="mcod"></span></div>
+  <div class="outs" id="mouts"></div>
+  <button class="btn r" id="mend">Terminar juego</button>
+</div></div>
+<div id="mov" class="ov hide"><div class="sheet" id="movs"></div></div>
 
 <div id="play" class="scr hide">
   <div id="side">
@@ -227,7 +311,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #4cc9f0;outline-offse
     <div id="ctl">
       <button class="btn g" id="bsig" disabled>Siguiente carta</button>
       <button class="chipb" id="brit">Avance: manual</button>
-      <button class="chipb" id="bvoz">Voz: sí</button>
+      <button class="chipb" id="bsalir">Salir</button>
     </div>
     <div id="strip"></div>
   </div>
@@ -267,30 +351,30 @@ button:focus-visible,input:focus-visible{outline:4px solid #4cc9f0;outline-offse
 <script>
 /* Cada carta: [nombre, dibujo, pista, área, dato educativo] */
 const CARDS=[
-["La Piñata","🎊","Al romperla, sus dulces caen por la fuerza de gravedad.","Física","La gravedad jala los dulces hacia el suelo. La piñata tradicional tiene siete picos, que representan los siete pecados capitales."],
-["El Ponche","☕","Bebida caliente en la que el agua toma el sabor y el azúcar de las frutas.","Química","El agua caliente disuelve más rápido el azúcar. Lleva tejocote, un fruto originario de México."],
-["La Estrella","⭐","Esfera de gas muy caliente que produce su propia luz.","Astronomía","El Sol es la estrella más cercana a la Tierra. Su luz tarda unos 8 minutos en llegar."],
-["La Guitarra","🎸","Sus seis cuerdas vibran y esa vibración viaja por el aire.","Física","Cuanto más corta o más tensa está una cuerda, más rápido vibra y más agudo es su sonido."],
-["El Pino","🎄","Árbol con hojas en forma de aguja, verde todo el año.","Biología","México es el país con más especies de pinos del mundo: tiene cerca de 50."],
-["La Vela","🕯️","Su cera se derrite, se evapora y se quema para dar luz.","Química","La llama necesita el oxígeno del aire. Si se le acaba, se apaga."],
-["El Regalo","🎁","Si viene en una caja, tiene 6 caras, 8 vértices y 12 aristas.","Matemáticas","Para saber cuánto papel cubre la caja, se suman las áreas de sus 6 caras."],
-["La Campana","🔔","Es de metal: la golpeas, vibra y suena.","Física","En el aire, el sonido recorre unos 340 metros cada segundo. En el vacío no puede viajar."],
-["El Villancico","🎶","Canción navideña que se canta en coro.","Biología","Al cantar, el aire que sale de los pulmones hace vibrar las cuerdas vocales."],
+["La Piñata","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><polygon points=\"26.2,18.2 32,2.5 37.8,18.2\" fill=\"#ff4f9a\"/><path d=\"M29.2 10.7L34.8 10.7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 2.5L28.8 0.4\" fill=\"none\" stroke=\"#1d9a8a\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 2.5L35.2 0.4\" fill=\"none\" stroke=\"#1d9a8a\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"39.2,18.8 55.1,13.6 46.4,28\" fill=\"#ffb300\"/><path d=\"M46.9 16.5L50.4 20.9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M55.1 13.6L54.8 9.8\" fill=\"none\" stroke=\"#7b4fd0\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M55.1 13.6L58.7 14.8\" fill=\"none\" stroke=\"#7b4fd0\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"46.8,29.4 60.8,38.6 44.2,40.8\" fill=\"#1d9a8a\"/><path d=\"M53.4 34L52.2 39.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60.8 38.6L63.6 35.9\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60.8 38.6L62.1 42.1\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"43.3,41.9 44.8,58.6 32.7,47\" fill=\"#7b4fd0\"/><path d=\"M43.8 50L38.7 52.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44.8 58.6L48.6 59.1\" fill=\"none\" stroke=\"#2f9be0\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44.8 58.6L42.9 61.9\" fill=\"none\" stroke=\"#2f9be0\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"31.3,47 19.2,58.6 20.7,41.9\" fill=\"#ff7a2f\"/><path d=\"M25.3 52.4L20.2 50\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19.2 58.6L21.1 61.9\" fill=\"none\" stroke=\"#e33b4e\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19.2 58.6L15.4 59.1\" fill=\"none\" stroke=\"#e33b4e\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"19.8,40.8 3.2,38.6 17.2,29.4\" fill=\"#2f9be0\"/><path d=\"M11.8 39.5L10.6 34\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M3.2 38.6L1.9 42.1\" fill=\"none\" stroke=\"#ff4f9a\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M3.2 38.6L0.4 35.9\" fill=\"none\" stroke=\"#ff4f9a\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"17.6,28 8.9,13.6 24.8,18.8\" fill=\"#e33b4e\"/><path d=\"M13.6 20.9L17.1 16.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8.9 13.6L5.3 14.8\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8.9 13.6L9.2 9.8\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"16.5\" fill=\"#ff4f9a\"/><circle cx=\"32\" cy=\"32\" r=\"12.5\" fill=\"#ffd23f\"/><circle cx=\"32\" cy=\"32\" r=\"8.5\" fill=\"#1d9a8a\"/><circle cx=\"32\" cy=\"32\" r=\"4.2\" fill=\"#fff\"/></svg>","Tiene siete picos, está llena de dulces y se rompe con los ojos vendados.","Tradición","Se cuenta que la idea viene de China y pasó por Europa. En México se relaciona con los frailes de Acolman. Sus 7 picos representan los siete pecados capitales, y romperla es vencerlos."],
+["Los Peregrinos","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M56 14V59\" fill=\"none\" stroke=\"#8a5a2b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 14q0-6-5-5\" fill=\"none\" stroke=\"#8a5a2b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 59q0-31 10-34q10 3 10 34z\" fill=\"#a9713c\"/><path d=\"M41 59V30h6v29z\" fill=\"#f0dcb4\"/><circle cx=\"44\" cy=\"18\" r=\"8\" fill=\"#f3c79b\"/><path d=\"M35.500 18q0-10 8.500-10t8.500 10q-3-5-8.500-5t-8.500 5z\" fill=\"#5b3a1e\"/><path d=\"M37 20q7 4 14 0q0 10-7 10t-7-10z\" fill=\"#5b3a1e\"/><path d=\"M49 37l7-3\" fill=\"none\" stroke=\"#f3c79b\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 59q-1-30 13-41q14 11 13 41z\" fill=\"#2f78c9\"/><path d=\"M14 59q0-20 6-25q6 5 6 25z\" fill=\"#fff\"/><circle cx=\"20\" cy=\"24\" r=\"7.5\" fill=\"#f6cfa6\"/><path d=\"M11 27q-1-15 9-15t9 15q-3-9-9-9t-9 9z\" fill=\"#1f5fa8\"/><path d=\"M15 41l5 2 5-2\" fill=\"none\" stroke=\"#f6cfa6\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"17.5\" cy=\"24\" r=\"0.9\" fill=\"#4a2b1a\"/><circle cx=\"22.5\" cy=\"24\" r=\"0.9\" fill=\"#4a2b1a\"/><circle cx=\"41.5\" cy=\"18\" r=\"0.9\" fill=\"#4a2b1a\"/><circle cx=\"46.5\" cy=\"18\" r=\"0.9\" fill=\"#4a2b1a\"/></svg>","Van de casa en casa cantando para que los dejen pasar la noche.","Tradición","Son María y José buscando dónde dormir. Las posadas de México se relacionan con Acolman, hacia 1587. Son 9 noches, del 16 al 24 de diciembre."],
+["El Burrito","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M19 27Q6 18 9 3q12 5 17 19z\" fill=\"#8d8a94\"/><path d=\"M45 27q13-9 10-24q-12 5-17 19z\" fill=\"#8d8a94\"/><path d=\"M19 22Q12 15 12 8q7 5 10 12z\" fill=\"#f2b8c0\"/><path d=\"M45 22q7-7 7-14q-7 5-10 12z\" fill=\"#f2b8c0\"/><path d=\"M16 30q0-13 16-13t16 13q0 8-4 16q-2 14-12 14t-12-14q-4-8-4-16z\" fill=\"#a19ea9\"/><path d=\"M26 20q0-9 6-12q6 3 6 12q-3 5-6 5t-6-5z\" fill=\"#4c4853\"/><ellipse cx=\"32\" cy=\"49\" rx=\"12\" ry=\"10.500\" fill=\"#ece6e2\"/><circle cx=\"27.5\" cy=\"47\" r=\"1.7\" fill=\"#5a4a4a\"/><circle cx=\"36.5\" cy=\"47\" r=\"1.7\" fill=\"#5a4a4a\"/><path d=\"M27 53q5 4 10 0\" fill=\"none\" stroke=\"#5a4a4a\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"33\" r=\"3.3\" fill=\"#fff\"/><circle cx=\"40\" cy=\"33\" r=\"3.3\" fill=\"#fff\"/><circle cx=\"24.3\" cy=\"33.4\" r=\"2\" fill=\"#2b1d1d\"/><circle cx=\"39.7\" cy=\"33.4\" r=\"2\" fill=\"#2b1d1d\"/></svg>","Animal de orejas largas que, según la tradición, llevó a María a Belén.","Biología","Los burros se domesticaron en África hace miles de años y llegaron a México con los españoles. Sus orejas grandes les ayudan a oír desde lejos y a refrescarse."],
+["El Nacimiento","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M10 29h44v30H10z\" fill=\"#6b4423\"/><path d=\"M14 31h36v28H14z\" fill=\"#3b2a52\"/><path d=\"M3 31L32 12l29 19l-3 4L32 18L6 35z\" fill=\"#b5793c\"/><polygon points=\"32,1 34,6.3 39.6,6.5 35.2,10 36.7,15.5 32,12.4 27.3,15.5 28.8,10 24.4,6.5 30,6.3\" fill=\"#ffd23f\"/><path d=\"M12 59q-1-15 6-18q7 3 6 18z\" fill=\"#2f78c9\"/><circle cx=\"18\" cy=\"38\" r=\"4\" fill=\"#f6cfa6\"/><path d=\"M13.500 39q0-6 4.500-6t4.500 6q-2-3-4.500-3t-4.500 3z\" fill=\"#1f5fa8\"/><path d=\"M40 59q-1-15 6-18q7 3 6 18z\" fill=\"#a9713c\"/><circle cx=\"46\" cy=\"38\" r=\"4\" fill=\"#f3c79b\"/><path d=\"M42 39q4 2 8 0q0 5-4 5t-4-5z\" fill=\"#5b3a1e\"/><circle cx=\"32\" cy=\"43\" r=\"7\" fill=\"#ffe58a\" opacity=\".55\"/><path d=\"M24 47h16l-3 8H27z\" fill=\"#d99a3d\"/><path d=\"M27 55l-3 4M37 55l3 4\" fill=\"none\" stroke=\"#d99a3d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"33\" cy=\"46\" rx=\"6\" ry=\"3\" fill=\"#fff\"/><circle cx=\"27.5\" cy=\"45\" r=\"2.7\" fill=\"#f6cfa6\"/></svg>","Se pone en casa con figuras de un establo, pastores y animales.","Tradición","Se atribuye a San Francisco de Asís, que hizo uno en Italia en 1223. Los frailes trajeron la costumbre a México."],
+["El Farolito","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M22 13Q32-3 42 13\" fill=\"none\" stroke=\"#8a5a2b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 13h28l3 5H15z\" fill=\"#c62f4b\"/><path d=\"M15 18h34l-3 36H18z\" fill=\"#ffd873\"/><circle cx=\"32\" cy=\"38\" r=\"13\" fill=\"#fff3b8\"/><path d=\"M15 18h6l2 36h-5zM49 18h-6l-2 36h5z\" fill=\"#ff9d3c\"/><polygon points=\"32,22 34.2,27.9 40.6,28.2 35.6,32.2 37.3,38.3 32,34.8 26.7,38.3 28.4,32.2 23.4,28.2 29.8,27.9\" fill=\"#e0563a\"/><path d=\"M28 44h8v10h-8z\" fill=\"#fff\"/><path d=\"M32 35.500q5 5 0 8.500q-5-3.500 0-8.500z\" fill=\"#ff7a1a\"/><path d=\"M15 54h34v5H15z\" fill=\"#c62f4b\"/></svg>","Lleva una luz dentro de papel y alumbra el camino de la procesión.","Física","Los faroles de papel son muy antiguos en China. Su papel es translúcido: deja pasar la luz, pero no se ve claramente a través de él."],
+["La Luz de bengala","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M12 60L36 27\" fill=\"none\" stroke=\"#8f8f99\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 24L61 24\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"61,20.6 62,23 64.4,24 62,25 61,27.4 60,25 57.6,24 60,23\" fill=\"#ffd23f\"/><path d=\"M43.5 26.3L52.8 30.1\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"52.8\" cy=\"30.1\" r=\"1.5\" fill=\"#ff4f9a\"/><path d=\"M42.2 28.2L54.3 40.3\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"54.3,36.9 55.3,39.3 57.7,40.3 55.3,41.3 54.3,43.7 53.3,41.3 50.9,40.3 53.3,39.3\" fill=\"#ffd23f\"/><path d=\"M40.3 29.5L44.1 38.8\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44.1\" cy=\"38.8\" r=\"1.5\" fill=\"#ff4f9a\"/><path d=\"M38 30L38 47\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"38,43.6 39,46 41.4,47 39,48 38,50.4 37,48 34.6,47 37,46\" fill=\"#ffd23f\"/><path d=\"M35.7 29.5L31.9 38.8\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"31.9\" cy=\"38.8\" r=\"1.5\" fill=\"#ff4f9a\"/><path d=\"M33.8 28.2L21.7 40.3\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"21.7,36.9 22.7,39.3 25.1,40.3 22.7,41.3 21.7,43.7 20.7,41.3 18.3,40.3 20.7,39.3\" fill=\"#ffd23f\"/><path d=\"M32.5 26.3L23.2 30.1\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23.2\" cy=\"30.1\" r=\"1.5\" fill=\"#ff4f9a\"/><path d=\"M32 24L15 24\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"15,20.6 16,23 18.4,24 16,25 15,27.4 14,25 11.6,24 14,23\" fill=\"#ffd23f\"/><path d=\"M32.5 21.7L23.2 17.9\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23.2\" cy=\"17.9\" r=\"1.5\" fill=\"#ff4f9a\"/><path d=\"M33.8 19.8L21.7 7.7\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"21.7,4.3 22.7,6.7 25.1,7.7 22.7,8.7 21.7,11.1 20.7,8.7 18.3,7.7 20.7,6.7\" fill=\"#ffd23f\"/><path d=\"M35.7 18.5L31.9 9.2\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"31.9\" cy=\"9.2\" r=\"1.5\" fill=\"#ff4f9a\"/><path d=\"M38 18L38 1\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"38,-2.4 39,-0 41.4,1 39,2 38,4.4 37,2 34.6,1 37,-0\" fill=\"#ffd23f\"/><path d=\"M40.3 18.5L44.1 9.2\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44.1\" cy=\"9.2\" r=\"1.5\" fill=\"#ff4f9a\"/><path d=\"M42.2 19.8L54.3 7.7\" fill=\"none\" stroke=\"#ffb300\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"54.3,4.3 55.3,6.7 57.7,7.7 55.3,8.7 54.3,11.1 53.3,8.7 50.9,7.7 53.3,6.7\" fill=\"#ffd23f\"/><path d=\"M43.5 21.7L52.8 17.9\" fill=\"none\" stroke=\"#ff7a2f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"52.8\" cy=\"17.9\" r=\"1.5\" fill=\"#ff4f9a\"/><circle cx=\"38\" cy=\"24\" r=\"8\" fill=\"#ffd23f\"/><circle cx=\"38\" cy=\"24\" r=\"4.5\" fill=\"#fffbe0\"/></svg>","Varita que se enciende y suelta chispas brillantes.","Química","Representa la alegría y la luz que acompaña a los peregrinos. Su nombre viene de Bengala, región de Asia. Sus chispas son pedacitos de metal que se queman. Úsala siempre con una persona adulta."],
+["El Villancico","🎶","Canción de Navidad que se canta en grupo.","Cultura","Nació en España como canto de los villanos, la gente que vivía en las villas. Sor Juana Inés de la Cruz también escribió villancicos."],
+["Los Dulces","🍬","Se reparten en una bolsita al final de la posada.","Tradición","Se cuenta que los frailes daban fruta y golosinas a quienes asistían a las celebraciones. Hoy la bolsita se llama aguinaldo o bolo."],
+["La Estrella","⭐","Según la tradición, guio a los Reyes Magos hasta Belén.","Astronomía","Las estrellas reales son esferas de gas muy caliente que producen su propia luz. La más cercana a la Tierra es el Sol: su luz tarda unos 8 minutos en llegar."],
+["El Pino","🎄","Árbol con hojas en forma de aguja que se adorna en diciembre.","Biología","Adornarlo en Navidad es una costumbre que viene de Alemania. México es el país con más especies de pinos del mundo: tiene cerca de 50."],
+["La Pastorela","🎭","Obra de teatro sobre el camino de los pastores a Belén.","Cultura","En el siglo XVI, los frailes usaban el teatro para enseñar su religión en México. Con el tiempo, la gente le agregó humor y personajes divertidos."],
+["El Ángel","👼","Personaje con alas que da la noticia a los pastores.","Cultura","Su nombre viene del griego y significa «mensajero». En la pastorela defiende a los pastores."],
 ["El Diablo","😈","Personaje que pone trampas a los pastores para que no lleguen a Belén.","Cultura","En la pastorela representa las tentaciones. Muchas de sus máscaras son artesanías talladas en madera."],
-["El Cacahuate","🥜","Parece nuez, pero es una leguminosa y madura bajo la tierra.","Biología","Su nombre viene del náhuatl «tlalcacáhuatl», que significa «cacao de la tierra»."],
-["El Telescopio","🔭","Reúne la luz de objetos muy lejanos, como planetas y galaxias.","Astronomía","En Puebla está el Gran Telescopio Milimétrico. Su antena mide 50 metros de diámetro."],
-["El Átomo","⚛️","Partícula diminuta que forma toda la materia que tocas.","Química","En su núcleo hay protones y, casi siempre, neutrones. Alrededor están los electrones."],
-["El Microscopio","🔬","Con sus lentes podemos ver células y bacterias.","Biología","En 1665, Robert Hooke observó corcho con uno de ellos y llamó «células» a sus huequitos."],
-["La Luna","🌙","Gira alrededor de la Tierra y refleja la luz del Sol.","Astronomía","Da una vuelta a la Tierra en unos 27 días. Su gravedad es la sexta parte de la nuestra."],
-["El Cohete","🚀","Expulsa gases hacia abajo y sale impulsado hacia arriba.","Física","Es la tercera ley de Newton: a toda acción corresponde una reacción igual y en sentido contrario."],
-["La Mandarina","🍊","Fruta cítrica con gajos, fácil de pelar.","Biología","Contiene vitamina C, que ayuda a cicatrizar las heridas y a absorber el hierro de los alimentos."],
-["El Ángel","👼","Personaje con alas que da la noticia a los pastores.","Cultura","El «Ángel» de la Independencia, en la Ciudad de México, representa en realidad a la Victoria alada. Se inauguró en 1910."],
-["La Pastorela","🎭","Obra de teatro sobre el camino de los pastores a Belén.","Cultura","En México se representa desde el siglo XVI, cuando los frailes usaban el teatro para evangelizar."],
-["La Seña","🤟","Con ella se conversa usando las manos y el rostro, sin voz.","Cultura","La Lengua de Señas Mexicana es una lengua nacional y tiene su propia gramática."],
-["La Lupa","🔍","Lente más gruesa en el centro que en la orilla.","Física","Al atravesar el vidrio, la luz se desvía. Ese fenómeno se llama refracción y hace que veas más grande."],
-["La Nieve","❄️","Agua congelada en cristales que suelen tener seis lados.","Química","Al congelarse, las moléculas de agua se acomodan en hexágonos. Por eso los copos suelen tener seis puntas."],
-["El Robot","🤖","Máquina programable que usa sensores para hacer tareas.","Tecnología","La palabra viene del checo «robota», que significa «trabajo forzado». Se popularizó con una obra de teatro de 1920."],
-["El Imán","🧲","Tiene polo norte y polo sur, y atrae el hierro.","Física","Los polos iguales se rechazan y los diferentes se atraen. La Tierra también tiene campo magnético: por eso funciona la brújula."]];
+["El Ponche","☕","Bebida caliente en la que el agua toma el sabor y el azúcar de las frutas.","Química","Se cree que su nombre viene de una palabra de la India que significa «cinco», por sus cinco ingredientes. El agua caliente disuelve más rápido el azúcar."],
+["El Tejocote","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 9Q22 16 20 27M32 9q10 7 13 18M32 9q0 12 0 26\" fill=\"none\" stroke=\"#7a4a1c\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(32 10) rotate(-18) scale(1.1)\"><path d=\"M0 0Q8-9 20 0Q8 9 0 0z\" fill=\"#3f9a45\"/><path d=\"M1 0H17\" stroke=\"#fff\" stroke-opacity=\".45\" stroke-width=\"1.2\"/></g><g transform=\"translate(32 10) rotate(200) scale(1)\"><path d=\"M0 0Q8-9 20 0Q8 9 0 0z\" fill=\"#57b35a\"/><path d=\"M1 0H17\" stroke=\"#fff\" stroke-opacity=\".45\" stroke-width=\"1.2\"/></g><circle cx=\"19\" cy=\"36\" r=\"12\" fill=\"#f0952b\"/><circle cx=\"15.4\" cy=\"32.4\" r=\"5.4\" fill=\"#ffc15a\"/><polygon points=\"21.4,37.1 22.5,39.9 25.5,40.1 23.1,42 23.9,44.9 21.4,43.2 18.9,44.9 19.7,42 17.3,40.1 20.3,39.9\" fill=\"#7a4a1c\"/><circle cx=\"25.6\" cy=\"34.8\" r=\"0.8\" fill=\"#b8651a\"/><circle cx=\"13\" cy=\"40.8\" r=\"0.8\" fill=\"#b8651a\"/><circle cx=\"46\" cy=\"36\" r=\"12\" fill=\"#f0952b\"/><circle cx=\"42.4\" cy=\"32.4\" r=\"5.4\" fill=\"#ffc15a\"/><polygon points=\"48.4,37.1 49.5,39.9 52.5,40.1 50.1,42 50.9,44.9 48.4,43.2 45.9,44.9 46.7,42 44.3,40.1 47.3,39.9\" fill=\"#7a4a1c\"/><circle cx=\"52.6\" cy=\"34.8\" r=\"0.8\" fill=\"#b8651a\"/><circle cx=\"40\" cy=\"40.8\" r=\"0.8\" fill=\"#b8651a\"/><circle cx=\"32\" cy=\"48\" r=\"12.5\" fill=\"#f0952b\"/><circle cx=\"28.25\" cy=\"44.25\" r=\"5.625\" fill=\"#ffc15a\"/><polygon points=\"34.5,49.1 35.6,52.1 38.8,52.2 36.3,54.2 37.1,57.3 34.5,55.5 31.9,57.3 32.7,54.2 30.2,52.2 33.4,52.1\" fill=\"#7a4a1c\"/><circle cx=\"38.875\" cy=\"46.75\" r=\"0.8\" fill=\"#b8651a\"/><circle cx=\"25.75\" cy=\"53\" r=\"0.8\" fill=\"#b8651a\"/></svg>","Fruta pequeña y anaranjada del ponche; su nombre viene del náhuatl.","Vitaminas","Es originario de México. Tiene vitamina C, que ayuda a las defensas del cuerpo, y pectina, una fibra que espesa el ponche."],
+["La Guayaba","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g transform=\"translate(27 12) rotate(-30) scale(1.1)\"><path d=\"M0 0Q8-9 20 0Q8 9 0 0z\" fill=\"#3f9a45\"/><path d=\"M1 0H17\" stroke=\"#fff\" stroke-opacity=\".45\" stroke-width=\"1.2\"/></g><path d=\"M24 17l3-6\" fill=\"none\" stroke=\"#7a4a1c\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 15c13 0 18 13 18 23s-8 19-18 19S5 48 5 38s6-23 19-23z\" fill=\"#8cc63f\"/><path d=\"M17 21q-7 6-7 15\" fill=\"none\" stroke=\"#c5e68c\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"43\" r=\"17\" fill=\"#a8d65c\"/><circle cx=\"44\" cy=\"43\" r=\"14.5\" fill=\"#fde3d8\"/><circle cx=\"44\" cy=\"43\" r=\"12.5\" fill=\"#ff8fa3\"/><circle cx=\"44\" cy=\"43\" r=\"7.5\" fill=\"#ff6f8c\"/><circle cx=\"51.8\" cy=\"43\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"50\" cy=\"48\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"45.4\" cy=\"50.7\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"40.1\" cy=\"49.8\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"36.7\" cy=\"45.7\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"36.7\" cy=\"40.3\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"40.1\" cy=\"36.2\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"45.4\" cy=\"35.3\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"50\" cy=\"38\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"44\" cy=\"43\" r=\"1.3\" fill=\"#ffedb5\"/><circle cx=\"41\" cy=\"41\" r=\"1.2\" fill=\"#ffedb5\"/><circle cx=\"47\" cy=\"45\" r=\"1.2\" fill=\"#ffedb5\"/></svg>","Fruta muy olorosa, con muchas semillas duras en el centro.","Vitaminas","Es originaria de América. Tiene más vitamina C que la naranja: ayuda a las defensas y a cicatrizar las heridas."],
+["La Manzana","🍎","Fruta crujiente, roja, verde o amarilla, con semillas en el corazón.","Vitaminas","Viene de Asia Central. Tiene fibra, sobre todo en la cáscara, que ayuda a la digestión, y un poco de vitamina C."],
+["La Caña","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M20 16Q10 4 3 12q9 0 14 10z\" fill=\"#4caf50\"/><path d=\"M44 16Q54 2 61 11q-9 0-14 11z\" fill=\"#4caf50\"/><path d=\"M32 13Q30 2 39 1q-3 6-3 13z\" fill=\"#66bb6a\"/><g transform=\"rotate(-17 32 58)\"><rect x=\"27.5\" y=\"10\" width=\"9\" height=\"50\" rx=\"2.500\" fill=\"#a9c94b\"/><rect x=\"29.0\" y=\"11\" width=\"2\" height=\"48\" fill=\"#fff\" opacity=\".35\"/><rect x=\"26.7\" y=\"20\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#6d8a22\"/><rect x=\"26.7\" y=\"33\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#6d8a22\"/><rect x=\"26.7\" y=\"46\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#6d8a22\"/></g><g transform=\"rotate(17 32 58)\"><rect x=\"27.5\" y=\"10\" width=\"9\" height=\"50\" rx=\"2.500\" fill=\"#a9c94b\"/><rect x=\"29.0\" y=\"11\" width=\"2\" height=\"48\" fill=\"#fff\" opacity=\".35\"/><rect x=\"26.7\" y=\"20\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#6d8a22\"/><rect x=\"26.7\" y=\"33\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#6d8a22\"/><rect x=\"26.7\" y=\"46\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#6d8a22\"/></g><g transform=\"rotate(0 32 58)\"><rect x=\"27.5\" y=\"10\" width=\"9\" height=\"50\" rx=\"2.500\" fill=\"#c9dd62\"/><rect x=\"29.0\" y=\"11\" width=\"2\" height=\"48\" fill=\"#fff\" opacity=\".35\"/><rect x=\"26.7\" y=\"20\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#7f9c2b\"/><rect x=\"26.7\" y=\"33\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#7f9c2b\"/><rect x=\"26.7\" y=\"46\" width=\"10.600\" height=\"2.600\" rx=\"1.300\" fill=\"#7f9c2b\"/></g><ellipse cx=\"32\" cy=\"11\" rx=\"4.500\" ry=\"2\" fill=\"#fbf6cf\"/></svg>","Tallo largo y dulce que se pela y se mastica.","Vitaminas","Viene de Nueva Guinea y la trajeron los españoles. Da energía por su azúcar, pero casi no tiene vitaminas. De ella se hace el piloncillo."],
+["La Mandarina","🍊","Fruta cítrica con gajos, fácil de pelar.","Vitaminas","Viene de Asia. Tiene vitamina C, que ayuda a las defensas y a absorber el hierro de los alimentos."],
+["El Tamal","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 62Q5 52 8 22Q10 8 18 4q2 14 14 18q12-4 14-18q8 4 10 18q3 30-24 40z\" fill=\"#d9bd74\"/><path d=\"M32 60Q12 49 14 26q8-4 18 2q10-6 18-2q2 23-18 34z\" fill=\"#ecd79b\"/><path d=\"M12 20q3 24 16 38M52 20q-3 24-16 38\" fill=\"none\" stroke=\"#b8964a\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"21\" y=\"14\" width=\"22\" height=\"38\" rx=\"10\" fill=\"#fff4cf\"/><path d=\"M21 30q11 7 22 0v12q0 10-11 10t-11-10z\" fill=\"#fbe3a0\"/><path d=\"M26 21q6-4 12 0q0 6-6 6t-6-6z\" fill=\"#d8412f\"/><circle cx=\"29\" cy=\"34\" r=\"1.5\" fill=\"#e8c56a\"/><circle cx=\"36\" cy=\"38\" r=\"1.5\" fill=\"#e8c56a\"/><circle cx=\"30\" cy=\"44\" r=\"1.3\" fill=\"#e8c56a\"/><rect x=\"16\" y=\"45\" width=\"32\" height=\"4.500\" rx=\"2\" fill=\"#c09a48\"/></svg>","Masa de maíz con relleno, envuelta en hojas y cocida al vapor.","Cultura","Es prehispánico y su nombre viene del náhuatl «tamalli». Su maíz se cuece con cal: así aporta calcio y el cuerpo aprovecha mejor la vitamina B3."],
+["La Rosca de Reyes","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><ellipse cx=\"32\" cy=\"36\" rx=\"30\" ry=\"22\" fill=\"#b86a22\"/><ellipse cx=\"32\" cy=\"33\" rx=\"30\" ry=\"21.500\" fill=\"#e39a3f\"/><ellipse cx=\"32\" cy=\"31.500\" rx=\"27\" ry=\"18\" fill=\"#f2b65c\"/><rect x=\"48.5\" y=\"30.3\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#e0324a\" transform=\"rotate(90 52.5 32.5)\"/><rect x=\"45.8\" y=\"37.3\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#2fa35a\" transform=\"rotate(120 49.8 39.5)\"/><rect x=\"38.2\" y=\"42.4\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#fff6dc\" transform=\"rotate(150 42.2 44.6)\"/><rect x=\"28.0\" y=\"44.3\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#ff8a1f\" transform=\"rotate(180 32.0 46.5)\"/><rect x=\"17.8\" y=\"42.4\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#e0324a\" transform=\"rotate(210 21.8 44.6)\"/><rect x=\"10.2\" y=\"37.3\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#2fa35a\" transform=\"rotate(240 14.2 39.5)\"/><rect x=\"7.5\" y=\"30.3\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#fff6dc\" transform=\"rotate(270 11.5 32.5)\"/><rect x=\"10.2\" y=\"23.3\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#ff8a1f\" transform=\"rotate(300 14.2 25.5)\"/><rect x=\"17.7\" y=\"18.2\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#e0324a\" transform=\"rotate(330 21.7 20.4)\"/><rect x=\"28.0\" y=\"16.3\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#2fa35a\" transform=\"rotate(360 32.0 18.5)\"/><rect x=\"38.2\" y=\"18.2\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#fff6dc\" transform=\"rotate(390 42.2 20.4)\"/><rect x=\"45.8\" y=\"23.3\" width=\"8\" height=\"4.400\" rx=\"2\" fill=\"#ff8a1f\" transform=\"rotate(420 49.8 25.5)\"/><ellipse cx=\"32\" cy=\"34\" rx=\"12\" ry=\"6.800\" fill=\"#b86a22\"/><ellipse cx=\"32\" cy=\"35.500\" rx=\"11\" ry=\"5.500\" fill=\"#fff\"/></svg>","Pan en forma de aro que se parte el 6 de enero.","Tradición","Llegó a México con los españoles. Lleva escondida una figura del Niño Dios: a quien le toca, por costumbre, invita los tamales el 2 de febrero."],
+["El Pavo","🦃","Ave grande que se sirve en la cena de Navidad.","Cultura","También se llama guajolote. Se domesticó en el México antiguo; los españoles lo llevaron a Europa y allá se volvió platillo de fiesta."],
+["El Cacahuate","🥜","Parece nuez, pero es una leguminosa y madura bajo la tierra.","Vitaminas","Es originario de Sudamérica. Tiene vitamina E, que protege las células. Su nombre viene del náhuatl y significa «cacao de la tierra»."],
+["La Nochebuena","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 32Q28.6 15.3 42.6 2.9Q45.4 21.4 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L40.5 8.7\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q46.8 23.6 63 33.1Q46.2 41.4 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L56.8 32.9\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q44.6 43.5 40.5 61.8Q27.4 48.4 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L38.8 55.8\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q24.9 47.5 6.3 49.3Q15 32.7 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L11.4 45.8\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q15.1 30.1 7.6 12.9Q26 16 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L12.5 16.7\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q24 18.9 32 4Q40 18.9 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L32 9.6\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q37.2 17.5 53.9 14.5Q47.3 30.1 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L49.5 18\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q46.6 27.1 59.3 38.2Q43 42.8 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L53.8 37\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q44.9 40.3 44.1 57.2Q30.4 47.3 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L41.7 52.2\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q33.6 47.3 19.9 57.2Q19.1 40.3 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L22.3 52.2\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q21 42.8 4.7 38.2Q17.4 27.1 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L10.2 37\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q16.7 30.1 10.1 14.5Q26.8 17.5 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L14.5 18\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q28.6 22.7 36.5 14.6Q39.4 25.5 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L35.6 18\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q38.4 24.4 49.3 27.1Q41.4 35.2 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L45.9 28.1\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q41.8 33.7 44.9 44.6Q33.9 41.7 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L42.3 42.1\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q35.4 41.3 27.5 49.4Q24.6 38.5 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L28.4 46\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q25.6 39.6 14.7 36.9Q22.6 28.8 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L18.1 35.9\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q22.2 30.3 19.1 19.4Q30.1 22.3 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L21.7 21.9\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"32\" cy=\"32\" r=\"0.9\" fill=\"#4c9a2a\"/><circle cx=\"28.5\" cy=\"30\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"28.5\" cy=\"30\" r=\"0.9\" fill=\"#4c9a2a\"/><circle cx=\"35.5\" cy=\"30\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"35.5\" cy=\"30\" r=\"0.9\" fill=\"#4c9a2a\"/><circle cx=\"30\" cy=\"35.5\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"30\" cy=\"35.5\" r=\"0.9\" fill=\"#4c9a2a\"/><circle cx=\"34.5\" cy=\"35.5\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"34.5\" cy=\"35.5\" r=\"0.9\" fill=\"#4c9a2a\"/></svg>","Planta que se pinta de rojo en diciembre.","Biología","Es originaria de México y en náhuatl se llama «cuetlaxóchitl». Lo rojo no son pétalos, sino hojas que cambian de color. Sus flores son los botoncitos amarillos."]];
 const LINES=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
 
 const $=s=>document.querySelector(s);
@@ -355,9 +439,8 @@ function boom(){
   }
 }
 
-if(SOLO){$('#bh').classList.add('hide');$('#chips').classList.add('hide');document.querySelector('#home .sub').textContent='Juega, descifra pistas y aprende ciencia y cultura.';$('#bj').textContent='Jugar solo'}
+if(SOLO){$('#bh').classList.add('hide');$('#chips').classList.add('hide');document.querySelector('#home .sub').textContent='Juega, descifra pistas y aprende ciencia, cultura y tradiciones.';$('#bj').textContent='Practicar solo'}
 $('#bj').onclick=()=>openJoin(false);
-$('#bcomp').onclick=()=>openJoin(true);
 let wantComp=false;
 function openJoin(c){
   wantComp=c;$('#jerr').textContent='';
@@ -375,34 +458,6 @@ function goPlay(){
   }
   join();
 }
-/* Marcador del grupo: lo lleva el instructor en un solo equipo. */
-let RK=[];try{RK=JSON.parse(localStorage.getItem('lprank')||'[]')}catch(e){}
-function drawRank(){
-  RK.sort((a,b)=>b.p-a.p||a.t-b.t);
-  try{localStorage.setItem('lprank',JSON.stringify(RK))}catch(e){}
-  let pos=0;
-  $('#rlist').innerHTML=RK.map((x,i)=>{
-    const y=RK[i-1];if(!y||y.p!==x.p||y.t!==x.t)pos=i+1;
-    return '<li><b>'+(['🥇','🥈','🥉'][pos-1]||'')+' '+pos+'.º</b><span>'+esc(x.n)+'</span>'+x.p+(x.p===1?' punto':' puntos')+' · '+x.t.toFixed(1)+' s<button data-i="'+i+'" aria-label="Quitar a '+esc(x.n)+'">Quitar</button></li>';
-  }).join('')||'<li>Aún no hay resultados</li>';
-}
-$('#brank').onclick=()=>{drawRank();show('#rank');scrollTo(0,0)};
-$('#rback').onclick=()=>{show('#home');scrollTo(0,0)};
-/* Pide un segundo toque antes de borrar algo. */
-function twice(b,ask,fn){
-  if(b.dataset.ok){const o=b.dataset.ok;delete b.dataset.ok;b.textContent=o;fn();return}
-  const o=b.textContent;b.dataset.ok=o;b.textContent=ask;
-  setTimeout(()=>{if(b.dataset.ok){delete b.dataset.ok;b.textContent=o}},4000);
-}
-$('#rclear').onclick=e=>twice(e.currentTarget,'Toca otra vez para borrar todo',()=>{RK=[];drawRank()});
-$('#rlist').onclick=e=>{const b=e.target.closest('button');if(b){RK.splice(+b.dataset.i,1);drawRank()}};
-$('#rform').onsubmit=e=>{
-  e.preventDefault();
-  const n=$('#rn').value.trim(),p=+$('#rp').value,t=+$('#rt').value;if(!n)return;
-  const o=RK.find(x=>x.n.toLowerCase()===n.toLowerCase());
-  if(o){o.p+=p;o.t=Math.round((o.t+t)*10)/10}else RK.push({n:n,p:p,t:t});
-  e.target.reset();$('#rn').focus();drawRank();
-};
 $('#bh').onclick=()=>startHost();
 
 /* ===== ANFITRIÓN ===== */
@@ -589,31 +644,7 @@ const factHTML=(id,mark)=>'<div class="f"><span>'+CARDS[id][1]+'</span><div><sma
 $('#sfacts').innerHTML=CARDS.map((_,i)=>factHTML(i)).join('');
 $('#best').onclick=()=>{show('#study');scrollTo(0,0)};
 $('#bback').onclick=()=>{show('#home');scrollTo(0,0)};
-let voz=true,lastKey='',myAns=null,log={};
-/* GUÍA: lee en voz alta con la voz en español del equipo. */
-let utt=null,tsay=null,tchk=null,guiaTxt='';
-function talking(on){
-  const b=$('#boir');
-  if(b)b.textContent=on?'Detener':'Escuchar otra vez';
-}
-function hush(){clearTimeout(tsay);clearTimeout(tchk);utt=null;if('speechSynthesis' in window)speechSynthesis.cancel();talking(false)}
-function say(t,force){
-  hush();
-  if(!t||(!voz&&!force))return;
-  const fail=()=>{talking(false);const g=$('#gmsg');if(g)g.textContent='No se pudo leer. Revisa que este equipo tenga instalada una voz en español.'};
-  if(!('speechSynthesis' in window)){fail();return}
-  const u=utt=new SpeechSynthesisUtterance(t.replace(/[«»]/g,''));
-  u.lang='es-MX';u.rate=.92;
-  const vs=speechSynthesis.getVoices(),v=vs.find(x=>/es.MX/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));
-  if(v){u.voice=v;u.lang=v.lang}
-  u.onstart=()=>{if(utt!==u)return;clearTimeout(tchk);const g=$('#gmsg');if(g)g.textContent='';talking(true)};
-  u.onend=()=>{if(utt===u){utt=null;talking(false)}};
-  u.onerror=()=>{if(utt===u){clearTimeout(tchk);utt=null;fail()}};
-  /* La pausa breve evita que algunos navegadores pierdan la lectura después de cancelar otra. */
-  tsay=setTimeout(()=>{speechSynthesis.speak(u);tchk=setTimeout(()=>{if(utt===u){hush();fail()}},5000)},120);
-}
-$('#ban').addEventListener('click',e=>{if(e.target.closest('#boir')){if(utt)hush();else say(guiaTxt,true)}});
-$('#bvoz').onclick=()=>{voz=!voz;$('#bvoz').textContent='Voz: '+(voz?'sí':'no');if(!voz)hush();else if(phase==='shown')say(guiaTxt)};
+let lastKey='',myAns=null,log={};
 $('#bsig').onclick=()=>{if(SOLO)next()};
 $('#brit').onclick=()=>setAuto(!auto);
 if(!SOLO){$('#bsig').classList.add('hide');$('#brit').classList.add('hide')}
@@ -640,16 +671,14 @@ function drawBan(m){
   if(m.phase==='riddle'){
     myAns=null;sel=null;$('#msg').textContent='';
     $('#ban').innerHTML='<span class="tag">'+m.area+'</span><div class="q">'+m.riddle+'</div><div>¿Qué carta es?</div><div class="opts">'+m.opts.map(i=>'<button class="opt" data-id="'+i+'">'+CARDS[i][0]+'</button>').join('')+'</div><button class="btn g" id="bconf" disabled>Confirmar respuesta</button>';
-    /* En competencia la pista no se lee, para no distraer a los demás; la respuesta sí. */
-    say(COMP?'':m.riddle+' ¿Qué carta es?');
   }else if(m.phase==='shown'){
     const c=CARDS[last],ok=myAns===last,has=board.indexOf(last)>=0;log[last]=ok;
-    $('#ban').innerHTML='<div class="'+(ok?'ok':'bad')+'">'+(ok?'¡Correcto! +1 punto':myAns===null?'La respuesta es:':'Casi. La respuesta es:')+'</div><b>'+c[1]+'</b><div class="name">'+c[0]+'</div><div class="fact">'+c[4]+'</div><div class="pie"><span class="tag">'+(has?'Está en tu tabla: márcala':'No está en tu tabla')+'</span><button class="chipb" id="boir">Escuchar</button></div><div id="gmsg" role="status"></div>';
+    $('#ban').innerHTML='<div class="'+(ok?'ok':'bad')+'">'+(ok?'¡Correcto! +1 punto':myAns===null?'La respuesta es:':'Casi. La respuesta es:')+'</div><b>'+c[1]+'</b><div class="name">'+c[0]+'</div><div class="fact">'+c[4]+'</div><div class="pie"><span class="tag">'+(has?'Está en tu tabla: márcala':'No está en tu tabla')+'</span></div>';
     if(!COMP)$('#msg').textContent='';
-    beep(ok?880:260,.25);guiaTxt=c[0]+'. '+c[4]+(has?' Está en tu tabla: márcala.':' No está en tu tabla.');say(guiaTxt);
+    beep(ok?880:260,.25);
   }else if(m.phase==='over'){
     $('#ban').innerHTML='🏆 Ronda terminada<br>'+(m.winners.length?m.winners.map((w,i)=>(i+1)+'° '+esc(w)).join(' · '):'Sin ganadores');
-    say('');setTimeout(()=>summary(m),1200);
+    setTimeout(()=>summary(m),1200);
   }else $('#ban').textContent='Esperando la primera carta…';
 }
 function summary(m){
@@ -669,7 +698,7 @@ function summary(m){
   $('#sum').classList.remove('hide');$('#sum').scrollTop=0;
 }
 function goHome(){
-  clearTimeout(timer);hush();
+  clearTimeout(timer);
   try{pp.destroy();peer.destroy()}catch(e){}
   peer=pp=pc=null;P={};called=[];deck=[];cur=null;winners=[];phase='idle';round=0;COMP=null;
   board=[];marks=new Set();myRound=null;lastKey='';myAns=sel=null;log={};locked=false;pname='';
@@ -702,6 +731,303 @@ function onHost(m){
   }
 }
 $('#lot').onclick=()=>{if(!locked&&pc&&pc.open)pc.send({t:'claim',marks:Array.from(marks)})};
+/* ===================================================================
+   JUEGO CON MODERADORA, SIN INTERNET
+   Las tablets no están conectadas entre sí. La clave de la partida decide
+   el orden de las cartas en todos los equipos. Después de cada carta, la
+   pantalla de la moderadora muestra un código; con él, la tablet sabe qué
+   cartas ya salieron y comprueba si la lotería es verdadera.
+   =================================================================== */
+/* Cambia aquí la contraseña de la moderadora. */
+const CONTRASENA='posada2026';
+
+const ALL=CARDS.map((_,i)=>i);
+function game(code){
+  const r=rng(+code*31+5),deck=sshuf(ALL,r),nums=[];
+  for(let i=100;i<1000;i++)nums.push(i);
+  return {code:code,deck:deck,codes:sshuf(nums,r).slice(0,deck.length)};
+}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const cardHTML=(id,tag)=>'<div class="em">'+CARDS[id][1]+'</div><div class="nm">'+CARDS[id][0]+'</div><div class="ft">'+CARDS[id][4]+'</div>'+(tag?'<span class="tag">'+tag+'</span>':'');
+/* ===== MÚSICA DE LA MODERADORA =====
+   «Jingle Bells» (Cascabeles), de James Lord Pierpont, 1857: es de dominio público.
+   Se toca con instrumentos hechos por el navegador; no usa archivos ni internet. */
+function mkSong(mel,ch,K){
+  const ev=[];let b=0;
+  mel.forEach(n=>{if(n[0])ev.push([b,'m',n[0],n[1]]);b+=n[1]});
+  for(let i=0;i<ch.length;i++){
+    const k=K[ch[i]];
+    ev.push([i*4,'b',k[0]],[i*4+2,'b',k[0]+7]);
+    [1,3].forEach(x=>ev.push([i*4+x,'c',k[1]]));
+  }
+  for(let x=0;x<ch.length*8;x++)ev.push([x/2,'j',x%2?.5:1]);
+  ev.sort((p,q)=>p[0]-q[0]);
+  return {ev:ev,len:ch.length*4};
+}
+const KEYS={C:[48,[60,64,67]],F:[41,[60,65,69]],G:[43,[59,62,67]],D:[50,[60,62,66]]};
+const BELLS=(()=>{
+  const V=[[67,1],[76,1],[74,1],[72,1],[67,3],[67,.5],[67,.5],[67,1],[76,1],[74,1],[72,1],[69,4],
+    [69,1],[77,1],[76,1],[74,1],[71,4],[79,1],[79,1],[77,1],[74,1],[76,4],
+    [67,1],[76,1],[74,1],[72,1],[67,4],[67,1],[76,1],[74,1],[72,1],[69,3],[69,1],
+    [69,1],[77,1],[76,1],[74,1],[79,1],[79,1],[79,1],[79,1],[81,1],[79,1],[77,1],[74,1],[72,2],[0,2]];
+  const A=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4]];
+  const C=[[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5]];
+  const mel=V.concat(A,C,[[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]],A,C,[[79,1],[79,1],[77,1],[74,1],[72,4]]);
+  const ch='CCCFFGGC CCCFFGGC CCCCFCDG CCCCFCGC'.replace(/ /g,'');
+  return Object.assign(mkSong(mel,ch,KEYS),{n:'Cascabeles',beat:.3});
+})();
+const SONGS=[BELLS];
+const MUS={on:false,vol:+(store.get('lm2_vol')??60),s:0};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,f,type,g0,d){
+  const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;
+  v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g0,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(v);v.connect(MUS.g);o.start(t);o.stop(t+d+.05);
+}
+function musEvent(e,t){
+  const q=SONGS[MUS.s].beat;
+  if(e[1]==='m'){const f=hz(e[2]),d=Math.min(e[3]*q*1.4,1.1)+.25;tone(t,f,'sine',.32,d);tone(t,f*2,'triangle',.07,d*.6);tone(t,f*4,'sine',.05,.12)}
+  else if(e[1]==='b')tone(t,hz(e[2]),'triangle',.3,q*1.6);
+  else if(e[1]==='c')e[2].forEach(m=>tone(t,hz(m),'triangle',.05,q*.7));
+  else{const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),v=ac.createGain();n.buffer=MUS.noise;bp.type='highpass';bp.frequency.value=6500;
+    v.gain.setValueAtTime(.09*e[2],t);v.gain.exponentialRampToValueAtTime(.001,t+.09);n.connect(bp);bp.connect(v);v.connect(MUS.g);n.start(t,Math.random()*.5,.1)}
+}
+function musTick(){
+  const S=SONGS[MUS.s],q=S.beat,E=S.ev;
+  while(true){
+    const e=E[MUS.i],t=MUS.t0+(MUS.loop*S.len+e[0])*q;
+    if(t>ac.currentTime+1.5)break;
+    if(t>ac.currentTime-.05)musEvent(e,t);
+    if(++MUS.i>=E.length){MUS.i=0;MUS.loop++}
+  }
+}
+const musGain=()=>Math.pow(MUS.vol/100,1.5)*1.4;
+function musPlay(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+  if(!MUS.noise){const n=ac.sampleRate,bf=ac.createBuffer(1,n,n),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;MUS.noise=bf}
+  MUS.g=ac.createGain();MUS.g.gain.value=musGain();MUS.g.connect(ac.destination);
+  MUS.on=true;MUS.i=0;MUS.loop=0;MUS.t0=ac.currentTime+.15;musTick();MUS.timer=setInterval(musTick,200);drawMus();
+}
+function musStop(){
+  MUS.on=false;clearInterval(MUS.timer);
+  if(MUS.g){const g=MUS.g;g.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>g.disconnect(),2500);MUS.g=null}
+  drawMus();
+}
+function drawMus(){const b=$('#mmus');b.setAttribute('aria-pressed',MUS.on);b.textContent=MUS.on?'🎵 Con música':'🔇 Sin música'}
+drawMus();
+$('#mmus').onclick=()=>MUS.on?musStop():musPlay();
+$('#mvol').value=MUS.vol;$('#mvn').textContent=MUS.vol+'%';
+$('#mvol').oninput=e=>{MUS.vol=+e.target.value;$('#mvn').textContent=MUS.vol+'%';store.set('lm2_vol',MUS.vol);if(MUS.g)MUS.g.gain.setTargetAtTime(musGain(),ac.currentTime,.05)};
+
+/* ===== FESTEJO: confeti y estrellitas ===== */
+let party=0;
+function stopParty(){cancelAnimationFrame(party);party=0;const c=$('#conf');if(c)c.remove();}
+function confetti(){
+  const c=document.createElement('canvas');c.id='conf';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const x=c.getContext('2d'),cols=['#ffd23f','#ff4f9a','#1d9a8a','#4cc3f0','#ff8c42','#9b5de5','#ffffff'],R=Math.random;
+  const fit=()=>{if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}};fit();
+  const n=Math.min(190,Math.round(innerWidth/7)),T=9;
+  const ps=Array.from({length:n},(_,i)=>({x:R(),d:R()*5,v:.2+R()*.16,w:8+R()*9,a:R()*6.3,s:(R()-.5)*7,o:R()*6.3,c:cols[i%cols.length],star:i%3===0}));
+  let t0=0;
+  function star(r){x.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,k=i%2?r*.45:r;x.lineTo(Math.cos(q)*k,Math.sin(q)*k)}x.closePath();x.fill()}
+  function step(t){
+    t0=t0||t;const s=(t-t0)/1000;fit();x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{
+      const u=s-p.d;if(u<0)return;const y=-30+u*p.v*c.height;if(y>c.height+30)return;
+      x.save();x.translate(p.x*c.width+Math.sin(u*2+p.o)*26,y);x.rotate(p.a+u*p.s);
+      if(p.star){x.fillStyle=p.c==='#ffffff'?'#ffd23f':p.c;star(p.w*1.15)}
+      else{x.fillStyle=p.c;x.scale(1,Math.cos(u*5+p.o));x.fillRect(-p.w/2,-p.w/3,p.w,p.w*.66)}
+      x.restore();
+    });
+    if(s<T+2)party=requestAnimationFrame(step);else{party=0;c.remove()}
+  }
+  party=requestAnimationFrame(step);
+}
+function celebrate(){stopParty();confetti()}
+/* Pide un segundo toque antes de una acción que no se puede deshacer. */
+function twice(b,ask,fn){
+  if(b.dataset.ok){b.textContent=b.dataset.ok;delete b.dataset.ok;fn();return}
+  b.dataset.ok=b.textContent;b.textContent=ask;
+  setTimeout(()=>{if(b.dataset.ok){b.textContent=b.dataset.ok;delete b.dataset.ok}},4000);
+}
+const home=()=>{show('#home');scrollTo(0,0)};
+document.querySelectorAll('[data-home]').forEach(b=>{b.onclick=home});
+$('#bsalir').onclick=()=>twice($('#bsalir'),'¿Salir?',goHome);
+
+/* ===== MODERADORA ===== */
+let M=null; /* {g, n: cartas mostradas, open: hay una pista sin resolver, done} */
+let win='',rest=[],tieNo=100,tieCard=null;
+$('#bmod').onclick=()=>{$('#mp').value='';$('#me').textContent='';show('#min');scrollTo(0,0)};
+$('#mf').onsubmit=e=>{
+  e.preventDefault();
+  if($('#mp').value!==CONTRASENA){$('#me').textContent='Contraseña incorrecta.';return}
+  $('#mp').value='';lobby();
+};
+function saveM(){store.set('lm2_mod',{code:M.g.code,n:M.n,open:M.open,done:M.done})}
+function lobby(){
+  const old=store.get('lm2_mod');
+  M={g:game(String(1000+Math.floor(Math.random()*9000))),n:0,open:false,done:false,lobby:true};
+  show('#mod');scrollTo(0,0);drawM();
+  if(old&&!old.done&&(old.n||old.open)){
+    const b=document.createElement('button');b.className='chipb';b.style.minHeight='44px';
+    b.textContent='Continuar la partida '+old.code+' (carta '+(old.n+(old.open?1:0))+')';
+    b.onclick=()=>{M={g:game(old.code),n:old.n,open:old.open,done:false};drawM()};
+    $('#mouts').appendChild(b);
+  }
+}
+function drawM(){
+  const d=M.g.deck,N=d.length;
+  $('#mcla').textContent='Clave: '+M.g.code;
+  $('#mnum').textContent=M.lobby?'':'Carta '+(M.n+(M.open?1:0))+' de '+N;
+  $('#mend').classList.toggle('hide',!!M.lobby);
+  $('#mcod').classList.toggle('hide',!M.n);
+  if(M.n)$('#mcod').innerHTML='Código para revisar lotería <b>'+M.g.codes[M.n-1]+'</b>';
+  const b=$('#mnext');b.disabled=false;
+  if(M.lobby){
+    $('#mcard').innerHTML='<div>En cada tablet toquen «Soy jugador» y escriban esta clave:</div><div class="nm" style="font-size:clamp(70px,14vw,150px);letter-spacing:10px">'+M.g.code+'</div><div>Cuando todos tengan su tablero, inicia el juego.</div>';
+    b.textContent='Iniciar juego';
+  }else if(M.open){
+    const c=CARDS[d[M.n]];
+    $('#mcard').innerHTML='<span class="tag">'+c[3]+'</span><div class="q">'+c[2]+'</div><div>¿Qué carta es?</div>';
+    b.textContent='Mostrar carta';
+  }else{
+    $('#mcard').innerHTML=cardHTML(d[M.n-1]);
+    b.textContent=M.n<N?'Siguiente carta':'Ya salieron todas';b.disabled=M.n>=N;
+  }
+  $('#mouts').innerHTML=d.slice(0,M.n).map(i=>'<span class="chip">'+CARDS[i][1]+' '+CARDS[i][0]+'</span>').join('');
+}
+$('#mnext').onclick=()=>{
+  if(M.lobby){M.lobby=false;M.open=true}
+  else if(M.open){M.open=false;M.n++;beep(660,.2)}
+  else if(M.n<M.g.deck.length)M.open=true;
+  saveM();drawM();
+};
+$('#mend').onclick=()=>twice($('#mend'),'Toca otra vez para terminar',()=>{win='';rest=[];tieNo=100;tieCard=null;drawEnd()});
+
+/* Final: primero quien dijo lotería; después, quienes tienen más fichas correctas. */
+const spots=()=>win?2:3;
+function ranked(){return rest.slice().sort((a,b)=>b.p-a.p||b.t-a.t)}
+function tieGroup(){
+  const r=ranked();
+  for(let i=0;i<spots()&&i+1<r.length;i++)if(r[i].p===r[i+1].p&&r[i].t===r[i+1].t)return r.filter(x=>x.p===r[i].p&&x.t===r[i].t);
+  return null;
+}
+function drawEnd(){
+  const r=ranked(),tie=tieGroup();
+  if(tie&&tieCard===null)tieCard=shuffle(ALL)[0];
+  if(!tie)tieCard=null;
+  $('#movs').innerHTML='<h2>Fin del juego</h2>'+
+   (M.n?'<p>En cada tablet toquen «El juego terminó» y escriban este código:</p><div class="cod" style="justify-content:center"><b>'+M.g.codes[M.n-1]+'</b></div>':'<p>Todavía no ha salido ninguna carta.</p>')+
+   '<h3>¿Quién hizo lotería?</h3>'+
+   (win?'<ol class="lst"><li><span>🥇 '+esc(win)+'</span><button data-a="nowin">Quitar</button></li></ol>'
+       :'<form class="f2" data-f="win"><input maxlength="14" required placeholder="Nombre" aria-label="Nombre de quien hizo lotería" autocomplete="off"><button class="btn g">Guardar</button></form>')+
+   '<h3>'+(win?'Los demás: ¿quiénes tienen más fichas?':'Si nadie hizo lotería, anota las fichas de los jugadores')+'</h3>'+
+   '<form class="f2" data-f="add"><input maxlength="14" required placeholder="Nombre" aria-label="Nombre" autocomplete="off"><input type="number" min="-16" max="16" required placeholder="Fichas" aria-label="Fichas correctas" style="width:140px"><button class="btn g">Agregar</button></form>'+
+   '<div class="err" id="merr" role="status"></div>'+
+   '<ol class="lst">'+r.map(x=>'<li><span>'+esc(x.n)+'</span>'+x.p+(x.p===1?' ficha':' fichas')+'<button data-a="del" data-i="'+rest.indexOf(x)+'" aria-label="Quitar a '+esc(x.n)+'">Quitar</button></li>').join('')+'</ol>'+
+   (tie?'<div class="tie">Empate entre '+tie.map(x=>esc(x.n)).join(', ')+'.<br>Lee esta pista. Gana quien responda bien primero:<br><br>'+CARDS[tieCard][2]+'<br><small>Respuesta: '+CARDS[tieCard][0]+'</small><div class="row" style="margin-top:12px">'+tie.map(x=>'<button class="btn o" style="font-size:18px" data-a="tie" data-i="'+rest.indexOf(x)+'">Ganó '+esc(x.n)+'</button>').join('')+'</div></div>':'')+
+   '<div class="row" style="margin-top:16px"><button class="btn g" data-a="pod">Mostrar ganadores</button><button class="btn" data-a="back">Seguir jugando</button></div>';
+  $('#mov').classList.remove('hide');
+}
+$('#movs').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,i=f.querySelectorAll('input'),n=i[0].value.trim(),same=x=>x.toLowerCase()===n.toLowerCase();
+  if(!n)return;
+  if((win&&same(win))||rest.some(x=>same(x.n))){$('#merr').textContent=n+' ya está en la lista. Si son dos personas, agrega su apellido.';return}
+  if(f.dataset.f==='win')win=n;else rest.push({n:n,p:Math.round(+i[1].value),t:0});
+  drawEnd();const a=$('#movs form[data-f=add] input');if(a)a.focus();
+});
+$('#movs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='new'||a==='fix')stopParty();
+  if(a==='nowin'){win='';drawEnd()}
+  else if(a==='del'){rest.splice(+b.dataset.i,1);drawEnd()}
+  else if(a==='tie'){rest[+b.dataset.i].t=tieNo--;tieCard=null;drawEnd()}
+  else if(a==='back')$('#mov').classList.add('hide');
+  else if(a==='new'){$('#mov').classList.add('hide');lobby()}
+  else if(a==='fix')drawEnd();
+  else if(a==='pod'){
+    if(tieGroup()){$('#merr').textContent='Primero resuelvan el empate.';$('#movs .tie').scrollIntoView({block:'center'});return}
+    const l=(win?[win]:[]).concat(ranked().map(x=>x.n)).slice(0,3);
+    if(!l.length){$('#merr').textContent='Anota al menos a una persona.';return}
+    M.done=true;saveM();celebrate();
+    $('#movs').innerHTML='<h2>¡Felicidades!</h2><div class="pod">'+l.map((n,i)=>'<div><span>'+['🥇','🥈','🥉'][i]+'</span><span>'+(i+1)+'.º</span><span>'+esc(n)+'</span></div>').join('')+'</div><div class="row"><button class="btn g" data-a="new">Nueva partida</button><button class="btn" data-a="fix">Corregir</button></div>';
+    $('#mov').scrollTop=0;
+  }
+});
+
+/* ===== JUGADOR ===== */
+let J=null,lockT=0; /* {g, name, board, marks, key, end} */
+$('#bjug').onclick=()=>{$('#jc').value='';$('#je').textContent='';show('#jin');scrollTo(0,0)};
+$('#jf').onsubmit=e=>{
+  e.preventDefault();
+  const c=$('#jc').value.trim(),n=$('#jn').value.trim();
+  if(!/^[1-9][0-9]{3}$/.test(c)){$('#je').textContent='Escribe la clave de 4 números.';return}
+  if(!n){$('#je').textContent='Escribe tu nombre.';return}
+  const key='lm2_j_'+c+'_'+n.toLowerCase(),old=store.get(key);
+  J={g:game(c),name:n,key:key,board:old?old.board:shuffle(ALL).slice(0,16),marks:new Set(old?old.marks:[]),win:old&&old.win||null,end:false};
+  document.activeElement.blur();
+  saveJ();show('#jug');scrollTo(0,0);drawJ();
+  $('#jcard').innerHTML='<div class="em">👀</div><div>Mira la pantalla de la moderadora.</div><div class="ft">Cuando salga una carta que tengas, tócala en tu tablero. Aquí verás su dato.</div>';
+  $('#jmsg').textContent=old?'Recuperamos tu tablero.':'';
+};
+function saveJ(){store.set(J.key,{board:J.board,marks:Array.from(J.marks),win:J.win})}
+function drawJ(){
+  $('#jnom').textContent=J.name;$('#jcla').textContent='Clave '+J.g.code;$('#jfic').textContent='Fichas: '+J.marks.size;
+  $('#jgrid').innerHTML=J.board.map((id,k)=>'<button class="cell'+(J.marks.has(id)?' on':'')+'" aria-pressed="'+J.marks.has(id)+'" data-k="'+k+'"><span>'+CARDS[id][1]+'</span>'+CARDS[id][0]+'</button>').join('');
+}
+$('#jgrid').addEventListener('click',e=>{
+  const b=e.target.closest('.cell');if(!b||J.end)return;
+  const id=J.board[+b.dataset.k],on=!J.marks.has(id);
+  if(on)J.marks.add(id);else J.marks.delete(id);
+  saveJ();
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  $('#jfic').textContent='Fichas: '+J.marks.size;
+  if(on)$('#jcard').innerHTML=cardHTML(id,'Pusiste una ficha');
+  $('#jmsg').textContent=on?'¿Te equivocaste? Tócala otra vez para quitarla.':'Quitaste la ficha de '+CARDS[id][0]+'.';
+});
+function ask(kind){
+  $('#jovs').innerHTML='<h2>'+(kind==='lot'?'¡Lotería! Vamos a revisar':'Contar mis fichas')+'</h2><p>Escribe el código que está en la pantalla de la moderadora.</p><form class="f2" data-k="'+kind+'"><input inputmode="numeric" maxlength="3" placeholder="Código" aria-label="Código de 3 números" autocomplete="off"><button class="btn g">Revisar</button></form><div class="err" id="jerr2" role="status"></div><button class="btn" data-a="close">Volver a mi tablero</button>';
+  $('#jov').classList.remove('hide');$('#jovs input').focus();
+}
+const wait=()=>Math.ceil((lockT-Date.now())/1000);
+$('#jlot').onclick=()=>{
+  if(J.win){showWin();$('#jov').classList.remove('hide');return}
+  if(wait()>0){$('#jmsg').textContent='Espera '+wait()+' segundos para volver a intentarlo.';return}
+  if(!LINES.some(L=>L.every(i=>J.marks.has(J.board[i])))){$('#jmsg').textContent='Todavía no: necesitas 4 fichas en línea.';return}
+  ask('lot');
+};
+$('#jfin').onclick=()=>ask('fin');
+$('#jovs').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(wait()>0){$('#jerr2').textContent='Espera '+wait()+' segundos.';return}
+  const n=J.g.codes.indexOf(+e.target.querySelector('input').value)+1;
+  if(!n){lockT=Date.now()+5000;$('#jerr2').textContent='Ese código no es de esta partida. Revísalo y espera 5 segundos.';return}
+  const out=J.g.deck.slice(0,n),good=Array.from(J.marks).filter(i=>out.indexOf(i)>=0),bad=J.marks.size-good.length;
+  if(e.target.dataset.k==='fin'){
+    J.end=true;const p=good.length-bad;
+    $('#jovs').innerHTML='<h2>'+esc(J.name)+'</h2><div class="bigp">'+p+'</div><p>'+(Math.abs(p)===1?'ficha':'fichas')+'</p><div class="stats"><span>Correctas: '+good.length+'</span><span>Equivocadas: '+bad+'</span><span>Revisado hasta la carta '+n+'</span></div><p>Enseña esta pantalla a la moderadora.</p>'+(good.length?'<h3>Lo que aprendiste</h3><div class="facts" style="text-align:left">'+good.map(i=>factHTML(i)).join('')+'</div>':'')+'<div class="row" style="margin-top:16px"><button class="btn g" data-a="again">Jugar otra partida</button></div>';
+    $('#jov').scrollTop=0;return;
+  }
+  const L=LINES.find(L=>L.every(i=>good.indexOf(J.board[i])>=0));
+  if(!L||bad){
+    lockT=Date.now()+10000;beep(220,.4);
+    $('#jovs').innerHTML='<h2>Todavía no es lotería</h2><p>'+(bad?'Tienes '+bad+(bad===1?' ficha en una carta que no ha salido.':' fichas en cartas que no han salido.')+' Compara tu tablero con las cartas de la pantalla de la moderadora.':'Necesitas 4 fichas en línea.')+'</p><p>Podrás intentarlo otra vez en 10 segundos.</p><button class="btn g" data-a="close">Volver a mi tablero</button>';
+    return;
+  }
+  J.win={n:n,ids:L.map(i=>J.board[i])};saveJ();beep(880,.5);showWin();
+});
+function showWin(){
+  $('#jovs').innerHTML='<h2>¡LOTERÍA!</h2><div class="nm" style="font-size:clamp(34px,7vw,64px);font-weight:900;color:#0d5c53">'+esc(J.name)+'</div><div class="stats"><span>✅ Comprobada</span><span>Revisado hasta la carta '+J.win.n+'</span><span>Clave: '+J.g.code+'</span></div><p>Enseña esta pantalla a la moderadora. Tu línea:</p><div class="facts" style="text-align:left">'+J.win.ids.map(i=>factHTML(i)).join('')+'</div><div class="row" style="margin-top:16px"><button class="btn" data-a="close">Volver a mi tablero</button></div>';
+  $('#jov').scrollTop=0;
+}
+$('#jovs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  if(b.dataset.a==='close')$('#jov').classList.add('hide');
+  else twice(b,'Toca otra vez para salir',()=>{$('#jov').classList.add('hide');$('#bjug').onclick()});
+});
+
 startCover(()=>show('#home'));
 </script>
 </body>
