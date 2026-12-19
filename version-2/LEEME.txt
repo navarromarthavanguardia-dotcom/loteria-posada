@@ -1,0 +1,1 @@
+Version 2 de la Loteria de la Posada (con internet). El juego esta en index.html.
