@@ -230,9 +230,9 @@ button:focus-visible,input:focus-visible{outline:4px solid #4cc9f0;outline-offse
   <h1 class="ttl">Lotería de la Posada</h1>
   <p class="sub">Marca tu tabla, grita ¡Lotería! y compite en vivo con los demás jugadores.</p>
   <ol class="how">
-    <li>La moderadora muestra una pista. Adivinen qué carta es.</li>
-    <li>Sale la carta con su dato. Si está en tu tablero, tócala para poner una ficha.</li>
-    <li>Cuando completes una línea de 4, grita y toca ¡LOTERÍA!</li>
+    <li>La moderadora muestra cada carta con su dato.</li>
+    <li>Si la carta está en tu tablero, tócala para poner una ficha.</li>
+    <li>Cuando completes una fila de 4, grita y toca ¡LOTERÍA!</li>
   </ol>
   <div class="row"><button class="btn g" id="bjug">Soy jugador</button>
   <button class="btn o" id="bmod">Soy moderadora</button></div>
@@ -376,6 +376,8 @@ const CARDS=[
 ["El Cacahuate","🥜","Parece nuez, pero es una leguminosa y madura bajo la tierra.","Vitaminas","Es originario de Sudamérica. Tiene vitamina E, que protege las células. Su nombre viene del náhuatl y significa «cacao de la tierra»."],
 ["La Nochebuena","<svg class=\"ic\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 32Q28.6 15.3 42.6 2.9Q45.4 21.4 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L40.5 8.7\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q46.8 23.6 63 33.1Q46.2 41.4 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L56.8 32.9\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q44.6 43.5 40.5 61.8Q27.4 48.4 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L38.8 55.8\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q24.9 47.5 6.3 49.3Q15 32.7 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L11.4 45.8\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q15.1 30.1 7.6 12.9Q26 16 32 32z\" fill=\"#2e8b43\"/><path d=\"M32 32L12.5 16.7\" fill=\"none\" stroke=\"#1f6b30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q24 18.9 32 4Q40 18.9 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L32 9.6\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q37.2 17.5 53.9 14.5Q47.3 30.1 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L49.5 18\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q46.6 27.1 59.3 38.2Q43 42.8 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L53.8 37\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q44.9 40.3 44.1 57.2Q30.4 47.3 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L41.7 52.2\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q33.6 47.3 19.9 57.2Q19.1 40.3 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L22.3 52.2\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q21 42.8 4.7 38.2Q17.4 27.1 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L10.2 37\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q16.7 30.1 10.1 14.5Q26.8 17.5 32 32z\" fill=\"#d3172f\"/><path d=\"M32 32L14.5 18\" fill=\"none\" stroke=\"#a00d22\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q28.6 22.7 36.5 14.6Q39.4 25.5 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L35.6 18\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q38.4 24.4 49.3 27.1Q41.4 35.2 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L45.9 28.1\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q41.8 33.7 44.9 44.6Q33.9 41.7 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L42.3 42.1\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q35.4 41.3 27.5 49.4Q24.6 38.5 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L28.4 46\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q25.6 39.6 14.7 36.9Q22.6 28.8 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L18.1 35.9\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32Q22.2 30.3 19.1 19.4Q30.1 22.3 32 32z\" fill=\"#f23a4c\"/><path d=\"M32 32L21.7 21.9\" fill=\"none\" stroke=\"#c41a30\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"32\" cy=\"32\" r=\"0.9\" fill=\"#4c9a2a\"/><circle cx=\"28.5\" cy=\"30\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"28.5\" cy=\"30\" r=\"0.9\" fill=\"#4c9a2a\"/><circle cx=\"35.5\" cy=\"30\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"35.5\" cy=\"30\" r=\"0.9\" fill=\"#4c9a2a\"/><circle cx=\"30\" cy=\"35.5\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"30\" cy=\"35.5\" r=\"0.9\" fill=\"#4c9a2a\"/><circle cx=\"34.5\" cy=\"35.5\" r=\"2.2\" fill=\"#ffd23f\"/><circle cx=\"34.5\" cy=\"35.5\" r=\"0.9\" fill=\"#4c9a2a\"/></svg>","Planta que se pinta de rojo en diciembre.","Biología","Es originaria de México y en náhuatl se llama «cuetlaxóchitl». Lo rojo no son pétalos, sino hojas que cambian de color. Sus flores son los botoncitos amarillos."]];
 const LINES=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
+/* Tablero de los jugadores con moderadora: 12 cartas (3 filas de 4). Lotería = una fila completa. */
+const LINES12=[[0,1,2,3],[4,5,6,7],[8,9,10,11]];
 
 const $=s=>document.querySelector(s);
 const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.add('hide'));$(id).classList.remove('hide')};
@@ -897,9 +899,10 @@ function drawM(){
   $('#mouts').innerHTML=d.slice(0,M.n).map(i=>'<span class="chip">'+CARDS[i][1]+' '+CARDS[i][0]+'</span>').join('');
 }
 $('#mnext').onclick=()=>{
-  if(M.lobby){M.lobby=false;M.open=true}
-  else if(M.open){M.open=false;M.n++;beep(660,.2)}
-  else if(M.n<M.g.deck.length)M.open=true;
+  /* Sin pista: cada toque muestra de una vez la siguiente carta con su dato. */
+  if(M.lobby)M.lobby=false;
+  M.open=false;
+  if(M.n<M.g.deck.length){M.n++;beep(660,.2)}
   saveM();drawM();
 };
 $('#mend').onclick=()=>twice($('#mend'),'Toca otra vez para terminar',()=>{win='';rest=[];tieNo=100;tieCard=null;drawEnd()});
@@ -922,7 +925,7 @@ function drawEnd(){
    (win?'<ol class="lst"><li><span>🥇 '+esc(win)+'</span><button data-a="nowin">Quitar</button></li></ol>'
        :'<form class="f2" data-f="win"><input maxlength="14" required placeholder="Nombre" aria-label="Nombre de quien hizo lotería" autocomplete="off"><button class="btn g">Guardar</button></form>')+
    '<h3>'+(win?'Los demás: ¿quiénes tienen más fichas?':'Si nadie hizo lotería, anota las fichas de los jugadores')+'</h3>'+
-   '<form class="f2" data-f="add"><input maxlength="14" required placeholder="Nombre" aria-label="Nombre" autocomplete="off"><input type="number" min="-16" max="16" required placeholder="Fichas" aria-label="Fichas correctas" style="width:140px"><button class="btn g">Agregar</button></form>'+
+   '<form class="f2" data-f="add"><input maxlength="14" required placeholder="Nombre" aria-label="Nombre" autocomplete="off"><input type="number" min="-12" max="12" required placeholder="Fichas" aria-label="Fichas correctas" style="width:140px"><button class="btn g">Agregar</button></form>'+
    '<div class="err" id="merr" role="status"></div>'+
    '<ol class="lst">'+r.map(x=>'<li><span>'+esc(x.n)+'</span>'+x.p+(x.p===1?' ficha':' fichas')+'<button data-a="del" data-i="'+rest.indexOf(x)+'" aria-label="Quitar a '+esc(x.n)+'">Quitar</button></li>').join('')+'</ol>'+
    (tie?'<div class="tie">Empate entre '+tie.map(x=>esc(x.n)).join(', ')+'.<br>Lee esta pista. Gana quien responda bien primero:<br><br>'+CARDS[tieCard][2]+'<br><small>Respuesta: '+CARDS[tieCard][0]+'</small><div class="row" style="margin-top:12px">'+tie.map(x=>'<button class="btn o" style="font-size:18px" data-a="tie" data-i="'+rest.indexOf(x)+'">Ganó '+esc(x.n)+'</button>').join('')+'</div></div>':'')+
@@ -965,8 +968,8 @@ $('#jf').onsubmit=e=>{
   const c=$('#jc').value.trim(),n=$('#jn').value.trim();
   if(!/^[1-9][0-9]{3}$/.test(c)){$('#je').textContent='Escribe la clave de 4 números.';return}
   if(!n){$('#je').textContent='Escribe tu nombre.';return}
-  const key='lm2_j_'+c+'_'+n.toLowerCase(),old=store.get(key);
-  J={g:game(c),name:n,key:key,board:old?old.board:shuffle(ALL).slice(0,16),marks:new Set(old?old.marks:[]),win:old&&old.win||null,end:false};
+  const key='lm5_j_'+c+'_'+n.toLowerCase(),old=store.get(key);
+  J={g:game(c),name:n,key:key,board:old?old.board:shuffle(ALL).slice(0,12),marks:new Set(old?old.marks:[]),win:old&&old.win||null,end:false};
   document.activeElement.blur();
   saveJ();show('#jug');scrollTo(0,0);drawJ();
   $('#jcard').innerHTML='<div class="em">👀</div><div>Mira la pantalla de la moderadora.</div><div class="ft">Cuando salga una carta que tengas, tócala en tu tablero. Aquí verás su dato.</div>';
@@ -995,7 +998,7 @@ const wait=()=>Math.ceil((lockT-Date.now())/1000);
 $('#jlot').onclick=()=>{
   if(J.win){showWin();$('#jov').classList.remove('hide');return}
   if(wait()>0){$('#jmsg').textContent='Espera '+wait()+' segundos para volver a intentarlo.';return}
-  if(!LINES.some(L=>L.every(i=>J.marks.has(J.board[i])))){$('#jmsg').textContent='Todavía no: necesitas 4 fichas en línea.';return}
+  if(!LINES12.some(L=>L.every(i=>J.marks.has(J.board[i])))){$('#jmsg').textContent='Todavía no: necesitas una fila completa de 4 fichas.';return}
   ask('lot');
 };
 $('#jfin').onclick=()=>ask('fin');
@@ -1010,16 +1013,16 @@ $('#jovs').addEventListener('submit',e=>{
     $('#jovs').innerHTML='<h2>'+esc(J.name)+'</h2><div class="bigp">'+p+'</div><p>'+(Math.abs(p)===1?'ficha':'fichas')+'</p><div class="stats"><span>Correctas: '+good.length+'</span><span>Equivocadas: '+bad+'</span><span>Revisado hasta la carta '+n+'</span></div><p>Enseña esta pantalla a la moderadora.</p>'+(good.length?'<h3>Lo que aprendiste</h3><div class="facts" style="text-align:left">'+good.map(i=>factHTML(i)).join('')+'</div>':'')+'<div class="row" style="margin-top:16px"><button class="btn g" data-a="again">Jugar otra partida</button></div>';
     $('#jov').scrollTop=0;return;
   }
-  const L=LINES.find(L=>L.every(i=>good.indexOf(J.board[i])>=0));
+  const L=LINES12.find(L=>L.every(i=>good.indexOf(J.board[i])>=0));
   if(!L||bad){
     lockT=Date.now()+10000;beep(220,.4);
-    $('#jovs').innerHTML='<h2>Todavía no es lotería</h2><p>'+(bad?'Tienes '+bad+(bad===1?' ficha en una carta que no ha salido.':' fichas en cartas que no han salido.')+' Compara tu tablero con las cartas de la pantalla de la moderadora.':'Necesitas 4 fichas en línea.')+'</p><p>Podrás intentarlo otra vez en 10 segundos.</p><button class="btn g" data-a="close">Volver a mi tablero</button>';
+    $('#jovs').innerHTML='<h2>Todavía no es lotería</h2><p>'+(bad?'Tienes '+bad+(bad===1?' ficha en una carta que no ha salido.':' fichas en cartas que no han salido.')+' Compara tu tablero con las cartas de la pantalla de la moderadora.':'Necesitas una fila completa de 4 fichas.')+'</p><p>Podrás intentarlo otra vez en 10 segundos.</p><button class="btn g" data-a="close">Volver a mi tablero</button>';
     return;
   }
   J.win={n:n,ids:L.map(i=>J.board[i])};saveJ();beep(880,.5);showWin();
 });
 function showWin(){
-  $('#jovs').innerHTML='<h2>¡LOTERÍA!</h2><div class="nm" style="font-size:clamp(34px,7vw,64px);font-weight:900;color:#0d5c53">'+esc(J.name)+'</div><div class="stats"><span>✅ Comprobada</span><span>Revisado hasta la carta '+J.win.n+'</span><span>Clave: '+J.g.code+'</span></div><p>Enseña esta pantalla a la moderadora. Tu línea:</p><div class="facts" style="text-align:left">'+J.win.ids.map(i=>factHTML(i)).join('')+'</div><div class="row" style="margin-top:16px"><button class="btn" data-a="close">Volver a mi tablero</button></div>';
+  $('#jovs').innerHTML='<h2>¡LOTERÍA!</h2><div class="nm" style="font-size:clamp(34px,7vw,64px);font-weight:900;color:#0d5c53">'+esc(J.name)+'</div><div class="stats"><span>✅ Comprobada</span><span>Revisado hasta la carta '+J.win.n+'</span><span>Clave: '+J.g.code+'</span></div><p>Enseña esta pantalla a la moderadora. Tu fila:</p><div class="facts" style="text-align:left">'+J.win.ids.map(i=>factHTML(i)).join('')+'</div><div class="row" style="margin-top:16px"><button class="btn" data-a="close">Volver a mi tablero</button></div>';
   $('#jov').scrollTop=0;
 }
 $('#jovs').addEventListener('click',e=>{
